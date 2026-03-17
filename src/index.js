@@ -1,23 +1,28 @@
 import { sum } from "./test.js";
 import "./style.css";
 import Image from "./image.png";
+import "./app.js";
 
-sum(2, 3);
+// sum(2, 3);
 
-let a = 4;
+// let a = 4;
 
-let b;
+// let b;
 
-console.log(a == 2);
+// b = 5;
+// alert(a);
+// alert(b);
 
-// console.log(222);
+// console.log(a === 2);
 
-function component() {
-  const element = document.createElement("div");
-  element.textContent = "Hello TEXT";
-  element.classList.add("hello");
-  element.insertAdjacentHTML("afterbegin", `<img src=${Image}>`);
-  return element;
-}
+// console.log(b);
 
-document.body.appendChild(component());
+// function component() {
+//   const element = document.createElement("div");
+//   element.textContent = "Hello TEXT";
+//   element.classList.add("hello");
+//   element.insertAdjacentHTML("afterbegin", `<img src=${Image}>`);
+//   return element;
+// }
+
+// document.body.appendChild(component());
