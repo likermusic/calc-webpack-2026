@@ -10,7 +10,8 @@
     "start": "webpack serve --open",
     "lint": "eslint src --ext .js",
     "lint:fix": "eslint src --ext .js --fix",
-    "prepare": "husky"
+    "prepare": "husky",
+    "deploy": "gh-pages -d dist"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +23,7 @@
     "eslint": "^10.0.3",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
+    "gh-pages": "^6.3.0",
     "globals": "^17.4.0",
     "html-webpack-plugin": "^5.6.6",
     "husky": "^9.1.7",
