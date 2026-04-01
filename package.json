@@ -20,6 +20,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "css-loader": "^7.1.4",
+    "css-minimizer-webpack-plugin": "^8.0.0",
     "eslint": "^10.0.3",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
@@ -27,10 +28,14 @@
     "globals": "^17.4.0",
     "html-webpack-plugin": "^5.6.6",
     "husky": "^9.1.7",
+    "mini-css-extract-plugin": "^2.10.1",
     "prettier": "^3.8.1",
     "style-loader": "^4.0.0",
     "webpack": "^5.105.4",
     "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^5.2.3"
+  },
+  "dependencies": {
+    "lodash": "^4.17.23"
   }
 }

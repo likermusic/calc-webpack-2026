@@ -1,7 +1,8 @@
-import { sum } from "./test.js";
 import "./style.css";
 import Image from "./image.png";
-import "./app.js";
+// import "./app.js";
+// import "./test.js";
+// import { joinArr } from "./test.js";
 
 // sum(2, 3);
 
@@ -17,12 +18,19 @@ import "./app.js";
 
 // console.log(b);
 
-// function component() {
-//   const element = document.createElement("div");
-//   element.textContent = "Hello TEXT";
-//   element.classList.add("hello");
-//   element.insertAdjacentHTML("afterbegin", `<img src=${Image}>`);
-//   return element;
-// }
+function component() {
+  // const element = document.createElement("div");
+  // element.textContent = "Hello TEXT";
+  // element.classList.add("hello");
+  // element.insertAdjacentHTML("afterbegin", `<img src=${Image}>`);
+  // return element;
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    `<button id="calcJoin">Click me</button>`,
+  );
+}
 
 // document.body.appendChild(component());
+component();
+
+// document.querySelector("#calcJoin").addEventListener("click", joinArr);
