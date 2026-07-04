@@ -4,6 +4,9 @@ import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import CssMinimizerPlugin from "css-minimizer-webpack-plugin";
 import "webpack-dev-server";
+import ReactRefreshWebpackPlugin from "@pmmmwh/react-refresh-webpack-plugin";
+import ReactRefreshTypescript from "react-refresh-typescript";
+import TerserPlugin from "terser-webpack-plugin";
 
 // In Node.js versions prior to native support for import.meta.dirname,
 // derive __dirname from import.meta.url.
@@ -11,48 +14,87 @@ import "webpack-dev-server";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export default {
-  mode: "development",
-  entry: "./src/index.js",
-  // entry: {
-  //   index: "./src/index.js",
-  //   test: "./src/test.js",
-  // },
-  devtool: "source-map",
-  devServer: {
-    static: "./dist",
-  },
-  plugins: [
-    new HtmlWebpackPlugin({
-      // title: "TESTTTTTT",
-      template: "src/index.html",
-    }),
-    new MiniCssExtractPlugin(),
-  ],
-
-  output: {
-    filename: "main.js",
-    // filename: "bundle.js",
-    // filename: "[name].bundle.js",
-    path: path.resolve(__dirname, "dist"),
-    clean: true,
-  },
-  // optimization: {
-  //   runtimeChunk: "single",
-  // },
-  module: {
-    rules: [
-      {
-        test: /\.css$/i,
-        use: [MiniCssExtractPlugin.loader, "css-loader"],
-      },
-      {
-        test: /\.(png|svg|jpg|jpeg|gif)$/i,
-        type: "asset/resource",
-      },
+export default (_, argv = {}) => {
+  const isProd = argv.mode === "production";
+  return {
+    mode: isProd ? "production" : "development",
+    entry: "./src/app/index.tsx",
+    // entry: {
+    //   index: "./src/index.js",
+    //   test: "./src/test.js",
+    // },
+    devtool: isProd ? "source-map" : "eval-cheap-module-source-map",
+    devServer: {
+      hot: true,
+      static: "./dist",
+      historyApiFallback: true, //это для роутинга
+    },
+    plugins: [
+      new HtmlWebpackPlugin({
+        // title: "TESTTTTTT",
+        template: "./index.html",
+        minify: isProd
+          ? {
+              collapseWhitespace: true,
+              removeComments: true,
+            }
+          : false,
+      }),
+      ...(!isProd ? [new ReactRefreshWebpackPlugin()] : []),
+      ...(isProd ? [new MiniCssExtractPlugin()] : []),
     ],
-  },
-  optimization: {
-    minimizer: [new CssMinimizerPlugin()],
-  },
+
+    output: {
+      filename: "main.js",
+      // filename: "bundle.js",
+      // filename: "[name].bundle.js",
+      path: path.resolve(__dirname, "dist"),
+      publicPath: "/", //это для роутинга
+      clean: true,
+    },
+    // optimization: {
+    //   runtimeChunk: "single",
+    // },
+    module: {
+      rules: [
+        {
+          test: /\.tsx?$/,
+          // use: "ts-loader",
+          use: {
+            loader: "ts-loader",
+            options: {
+              transpileOnly: !isProd,
+              getCustomTransformers: !isProd
+                ? () => ({
+                    before: [ReactRefreshTypescript()],
+                  })
+                : undefined,
+            },
+          },
+          exclude: /node_modules/,
+        },
+        {
+          test: /\.css$/i,
+          use: [
+            isProd ? MiniCssExtractPlugin.loader : "style-loader",
+            "css-loader",
+            "postcss-loader",
+          ],
+        },
+        {
+          test: /\.(png|svg|jpg|jpeg|gif)$/i,
+          type: "asset/resource",
+        },
+      ],
+    },
+    resolve: {
+      extensions: [".tsx", ".ts", ".js"],
+      alias: {
+        "@": path.resolve(__dirname, "src"),
+      },
+    },
+    optimization: {
+      minimizer: isProd ? [new CssMinimizerPlugin(), new TerserPlugin()] : [],
+    },
+  };
 };
