@@ -25,15 +25,17 @@ export function useLogin() {
 
   async function onSubmit(credentials: Login) {
     try {
-      LoginContract.parse(credentials);
+      // Не нужно потому что зод уже при OnSubmit проверяет данные через схему. Это нужно будет сделать если нет RHF если запросы сами отправляем через fetch или axios.
+      // LoginContract.parse(credentials);
       const data = await login(credentials);
       LoginDTOContract.parse(data);
       // localStorage.setItem("isAuth", JSON.stringify(true));
-      document.cookie = "isAuth=true; max-age=3600";
 
-      document.cookie = `accessToken=${data.accessToken}; max-age=1800; path=/`;
-      document.cookie = `refreshToken=${data.refreshToken}; max-age=3600; path=/`;
-      console.log("Установили куки");
+      // document.cookie = "isAuth=true; max-age=3600";
+
+      // document.cookie = `accessToken=${data.accessToken}; max-age=1800; path=/`;
+      // document.cookie = `refreshToken=${data.refreshToken}; max-age=3600; path=/`;
+      // console.log("Установили куки");
 
       navigate(routes.root, { replace: true });
     } catch (error) {
