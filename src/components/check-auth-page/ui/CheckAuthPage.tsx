@@ -8,7 +8,7 @@ export function CheckAuthPage() {
   // const isAuth = cookieArr.includes("isAuth=true");
 
   const navigate = useNavigate();
-  // const [isCheckedAuth, setIsCheckedAuth] = useState(false);
+  const [isCheckedAuth, setIsCheckedAuth] = useState(false);
 
   useEffect(() => {
     // authMe();
@@ -19,14 +19,14 @@ export function CheckAuthPage() {
         await authMe();
         navigate(routes.root, { replace: true });
       } catch {
-        // setIsCheckedAuth(true);
+        setIsCheckedAuth(true);
       }
     }
 
     authMeWrapper();
-  });
+  }, []);
 
   // if (isAuth) return <Navigate to={routes.root} replace />;
-  // return isCheckedAuth ? <Outlet /> : <h1>LOADING AUTH...</h1>;
-  return <Outlet />;
+  return isCheckedAuth ? <Outlet /> : <h1>LOADING AUTH...</h1>;
+  // return <Outlet />;
 }

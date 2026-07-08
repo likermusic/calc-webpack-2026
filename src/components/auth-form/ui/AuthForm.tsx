@@ -8,7 +8,10 @@ export function AuthForm() {
     <section className="flex bg-slate-950 h-screen justify-center items-center text-white">
       <div className="bg-white/5 w-full max-w-md rounded-2xl border border-white/10 p-6">
         {errors.root?.message && (
-          <span className="ml-1 text-[12px] text-rose-400">
+          <span
+            style={{ whiteSpace: "pre-line" }}
+            className="ml-1 text-[12px] text-rose-400"
+          >
             {errors.root.message}
           </span>
         )}

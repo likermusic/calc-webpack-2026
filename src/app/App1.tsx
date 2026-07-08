@@ -3,7 +3,7 @@ import ComponentB from "@/components/ComponentB";
 import ComponentC from "@/components/ComponentC";
 import React, { createContext, useContext, useState } from "react";
 
-export const AppContext = createContext(Object as {});
+export const AppContext = createContext();
 export default function App1() {
   const [stateA, setStateA] = useState(0);
   const [stateB, setStateB] = useState(0);

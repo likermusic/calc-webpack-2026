@@ -14,16 +14,13 @@ export function ProtectedPage() {
       try {
         await authMe();
         setIsCheckedAuth(true);
-        console.log(333);
       } catch {
-        console.log(444);
-
         navigate(routes.auth, { replace: true });
       }
     }
 
     authMeWrapper();
-  });
+  }, [setIsCheckedAuth]);
 
   // if (!isAuth) return <Navigate to={routes.auth} replace />;
   return isCheckedAuth ? <Outlet /> : <h1>LOADING...</h1>;
