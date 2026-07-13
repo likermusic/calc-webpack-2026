@@ -9,9 +9,9 @@ export async function login(credentials: Login): Promise<LoginDTO> {
     { ...credentials, expiresInMins: 30 },
     // { ...credentials },
 
-    {
-      withCredentials: true,
-    },
+    // {
+    //   withCredentials: true,
+    // },
   );
 
   return resp.data;
@@ -31,16 +31,16 @@ export async function login(credentials: Login): Promise<LoginDTO> {
 // }
 
 export async function authMe() {
-  // const cookieArr = document.cookie.split("; ");
-  // const isAuth = cookieArr.includes("accessToken");
+  const cookieArr = document.cookie.split("; ");
+  const isAuth = cookieArr.includes("accessToken");
 
-  // const data = cookieArr.find((el) => el.includes("accessToken"));
-  // const accessToken = data?.split("=")[1];
+  const data = cookieArr.find((el) => el.includes("accessToken"));
+  const accessToken = data?.split("=")[1];
 
   await axios.get(`${API_BASE_URL}/${API_ENDPOINTS.authMe}`, {
-    // headers: {
-    //   Authorization: `Bearer ${accessToken}`,
-    // },
-    withCredentials: true,
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+    // withCredentials: true,
   });
 }

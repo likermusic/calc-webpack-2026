@@ -27,24 +27,7 @@ export default (_, argv = {}) => {
     devServer: {
       hot: true,
       static: "./dist",
-
-      /* proxy starts  */
       historyApiFallback: true, //это для роутинга
-      port: 8080,
-      proxy: [
-        {
-          context: ["/api"],
-          target: "https://dummyjson.com",
-          changeOrigin: true,
-          pathRewrite: {
-            "^/api": "",
-          },
-
-          cookieDomainRewrite: "",
-          cookiePathRewrite: "/",
-        },
-      ],
-      /* proxy ends  */
     },
     plugins: [
       new HtmlWebpackPlugin({
