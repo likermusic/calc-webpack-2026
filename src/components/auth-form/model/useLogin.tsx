@@ -1,8 +1,5 @@
 import { login } from "@/components/auth-form/api";
-import {
-  LoginContract,
-  LoginDTOContract,
-} from "@/components/auth-form/contracts";
+import { LoginSchema, LoginDTOSchema } from "@/components/auth-form/contracts";
 import { Login } from "@/components/auth-form/types";
 import { routes } from "@/shared/routes";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,7 +10,7 @@ import { ZodError } from "zod";
 
 export function useLogin() {
   const { register, handleSubmit, formState, setError } = useForm<Login>({
-    resolver: zodResolver(LoginContract),
+    resolver: zodResolver(LoginSchema),
     defaultValues: {
       username: "",
       password: "",
@@ -25,15 +22,12 @@ export function useLogin() {
 
   async function onSubmit(credentials: Login) {
     try {
-      LoginContract.parse(credentials);
       const data = await login(credentials);
-      LoginDTOContract.parse(data);
-      // localStorage.setItem("isAuth", JSON.stringify(true));
-      document.cookie = "isAuth=true; max-age=3600";
+      LoginDTOSchema.parse(data);
 
       document.cookie = `accessToken=${data.accessToken}; max-age=1800; path=/`;
       document.cookie = `refreshToken=${data.refreshToken}; max-age=3600; path=/`;
-      console.log("Установили куки");
+      // console.log("Установили куки");
 
       navigate(routes.root, { replace: true });
     } catch (error) {

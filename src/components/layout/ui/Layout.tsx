@@ -5,7 +5,17 @@ export function Layout() {
   const navigate = useNavigate();
 
   function logoutHandler() {
-    document.cookie = "isAuth=; max-age=0; path=/";
+    // document.cookie = "isAuth=; max-age=0; path=/";
+    // document.cookie = "isAuth=; max-age=0; path=/";
+    document.cookie = "accessToken=; max-age=0; path=/";
+    document.cookie = "refreshToken=; max-age=0; path=/";
+
+    //     const cookieArr = document.cookie.split("; ");
+    // const isAuth = cookieArr.includes("accessToken");
+
+    // const data = cookieArr.find((el) => el.includes("accessToken"));
+    // const accessToken = data?.split("=")[1];
+
     navigate(routes.auth, { replace: true });
   }
   return (

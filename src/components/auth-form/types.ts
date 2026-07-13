@@ -1,12 +1,9 @@
-import {
-  LoginContract,
-  LoginDTOContract,
-} from "@/components/auth-form/contracts";
+import { LoginSchema, LoginDTOSchema } from "@/components/auth-form/contracts";
 import z from "zod";
 
-// export type Login = z.infer<typeof LoginContract>;
-// LoginContract
-export type Login = z.infer<typeof LoginContract>;
+// export type Login = z.infer<typeof LoginSchema>;
+// LoginSchema
+export type Login = z.infer<typeof LoginSchema>;
 
 // export type LoginDTO = {
 //   id: number;
@@ -20,4 +17,4 @@ export type Login = z.infer<typeof LoginContract>;
 //   refreshToken: string;
 // };
 
-export type LoginDTO = z.infer<typeof LoginDTOContract>;
+export type LoginDTO = z.infer<typeof LoginDTOSchema>;
