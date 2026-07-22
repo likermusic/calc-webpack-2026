@@ -1,4 +1,9 @@
-import { LoginSchema, LoginDTOSchema } from "@/components/auth-form/contracts";
+import {
+  LoginSchema,
+  LoginDTOSchema,
+  RefreshTokenDTOSchema,
+  RefreshTokenSchema,
+} from "@/components/auth-form/contracts";
 import z from "zod";
 
 // export type Login = z.infer<typeof LoginSchema>;
@@ -18,3 +23,7 @@ export type Login = z.infer<typeof LoginSchema>;
 // };
 
 export type LoginDTO = z.infer<typeof LoginDTOSchema>;
+
+export type RefreshTokenDTO = z.infer<typeof RefreshTokenDTOSchema>;
+
+export type RefreshToken = z.infer<typeof RefreshTokenSchema>;

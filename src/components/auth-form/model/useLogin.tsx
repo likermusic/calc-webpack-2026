@@ -1,6 +1,7 @@
 import { login } from "@/components/auth-form/api";
 import { LoginSchema, LoginDTOSchema } from "@/components/auth-form/contracts";
 import { Login } from "@/components/auth-form/types";
+import { setCookie } from "@/shared/helpers/cookieHelper";
 import { routes } from "@/shared/routes";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AxiosError } from "axios";
@@ -25,8 +26,7 @@ export function useLogin() {
       const data = await login(credentials);
       LoginDTOSchema.parse(data);
 
-      document.cookie = `accessToken=${data.accessToken}; max-age=1800; path=/`;
-      document.cookie = `refreshToken=${data.refreshToken}; max-age=3600; path=/`;
+      setCookie(data);
       // console.log("Установили куки");
 
       navigate(routes.root, { replace: true });

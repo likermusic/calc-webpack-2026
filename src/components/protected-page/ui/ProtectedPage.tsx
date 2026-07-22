@@ -13,6 +13,7 @@ export function ProtectedPage() {
     async function authMeWrapper() {
       try {
         await authMe();
+
         setIsCheckedAuth(true);
       } catch {
         navigate(routes.auth, { replace: true });

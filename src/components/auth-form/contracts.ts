@@ -15,3 +15,10 @@ export const LoginDTOSchema = z.object({
   accessToken: z.string(),
   refreshToken: z.string(),
 });
+
+export const RefreshTokenDTOSchema = z.object({
+  accessToken: z.string(),
+  refreshToken: z.string(),
+});
+
+export const RefreshTokenSchema = RefreshTokenDTOSchema.shape.refreshToken;
